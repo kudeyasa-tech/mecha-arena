@@ -9,11 +9,10 @@ Member 1: Lee Shao Hong 261UC26111
 Member 2: Chang Wen Bing 261UC2605U
 Member 3: Lim Zhi Yun 261UC260RB
 Member 4: Yeow San See 261UC250SL
-******************************************************************
-
-
+******************************************************************/
 #include <iostream>
 
 int main () {
-  return 0;
-]
+
+    return 0;
+}
