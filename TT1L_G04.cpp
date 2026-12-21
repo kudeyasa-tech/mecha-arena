@@ -11,8 +11,19 @@ Member 3: Lim Zhi Yun 261UC260RB
 Member 4: Yeow San See 261UC250SL
 ******************************************************************/
 #include <iostream>
+class Robot
+{
+    private:
+        int health;
 
-int main () {
+public:
+    Robot() { std::cout << "Default Constructor" << std::endl; }
+    
+    ~Robot() { std::cout << "Destructor" << std::endl; }
+};
+
+int main()
+{
 
     return 0;
 }
