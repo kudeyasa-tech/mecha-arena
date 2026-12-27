@@ -15,30 +15,9 @@ Member 4: Chang Wen Bing 261UC2605U
 #include <sstream>
 #include <fstream>
 #include <string>
+#include <cstdlib>
+#include <ctime>
 
-class RobotView
-{
-private:
-public:
-    int id;
-    int x;
-    int y;
-    int hp;
-    bool alive;
-};
-
-class RobotBase
-{
-private:
-public:
-    virtual int getId() const = 0;
-    virtual int getX() const = 0;
-    virtual int getY() const = 0;
-    virtual bool isAlive() const = 0;
-    virtual void setPosition(int nx, int ny) = 0;
-    virtual void takeTurn(int turnNum, const RobotView *others, int count) = 0;
-    virtual ~RobotBase() = default;
-};
 class Robot
 {
 };
@@ -57,6 +36,7 @@ class SteppingRobot : public Robot
 {
 };
 
+// robot type
 class RoboCop : public MovingRobot, public ShootingRobot, public SeeingRobot
 {
 };
@@ -66,6 +46,8 @@ class Terminator : public MovingRobot, public SteppingRobot, public SeeingRobot
 
 int main()
 {
+    int x;
+    int y;
     int rows;
     int columns;
     int steps;
@@ -74,33 +56,53 @@ int main()
     std::string xCoords;
     std::string yCoords;
     std::string random;
-
     std::ifstream inputFile("simfile.txt");
+
     if (!inputFile.is_open())
     {
         std::cout << "Unable to open file!";
+        return 1;
     }
 
-    inputFile >> rows >> columns >> steps >> type >> robotName >> xCoords >> yCoords >> random;
+    inputFile >> rows >> columns >> steps;
 
-    // type name x y
     while (inputFile >> type >> robotName >> xCoords >> yCoords)
     {
-        // Process one robot's information
-    }
-    
-    if (random == "random")
-    {
-        // Handle random coordinate
-    }
-    else
-    {
-        int x = std::stoi(random);
+        // if (xCoords == "random")
+        // {
+        //     // Handle random coordinate
+        // }
+        // else
+        // {
+        //     x = std::stoi(xCoords);
+        // }
+
+        // if (yCoords == "random")
+        // {
+        //     // Handle random coordinate
+        // }
+        // else
+        // {
+        //     y = std::stoi(yCoords);
+        // }
+        x = std::rand() % columns + 1;
+        y = std::rand() % rows + 1;
     }
 
-    // simfile
-    // - Battlefield dimensions: M × N
-    // - Number of simulation steps:
-    // - Robot information: Type, Name, X and Y coordinates
-    return 0;
+    std::srand(static_cast<unsigned int>(std::time(nullptr)));
+    
+
+    char **grid = new char *[rows];
+
+    for (int i = 0; i < rows; i++)
+    {
+        grid[i] = new char[columns];
+    }
+
+    for (int i = 0; i < rows; i++)
+    {
+        delete[] grid[i];
+    }
+
+    delete[] grid;
 }
