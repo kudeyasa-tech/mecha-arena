@@ -60,5 +60,6 @@ int main()
 
     Robot* r = new RoboCop();
     Robot* t = new Terminator();
+    // test
     return 0;
 }
