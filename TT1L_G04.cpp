@@ -6,24 +6,45 @@ Group Number: [G04]
 Lecture Section: [TC1L]
 Tutorial Section: [TT1L]
 Member 1: Lee Shao Hong 261UC26111
-Member 2: Chang Wen Bing 261UC2605U
-Member 3: Lim Zhi Yun 261UC260RB
-Member 4: Yeow San See 261UC250SL
+Member 2: Lim Zhi Yun 261UC260RB
+Member 3: Yeow San See 261UC250SL
+Member 4: Chang Wen Bing 261UC2605U
 ******************************************************************/
 #include <iostream>
-class Robot
-{
-    private:
-        int health;
+#include <random>
+#include <sstream>
+#include <fstream>
 
+class RobotView
+{
+private:
 public:
-    Robot() { std::cout << "Default Constructor" << std::endl; }
-    
-    ~Robot() { std::cout << "Destructor" << std::endl; }
+    int id;
+    int x;
+    int y;
+    int hp;
+    bool alive;
 };
+
+class RobotBase
+{
+private:
+public:
+    virtual ~RobotBase() = default;
+    virtual int getId() const = 0;
+    virtual int getX() const = 0;
+    virtual int getY() const = 0;
+    virtual bool isAlive() const = 0;
+    virtual void setPosition(int nx, int ny) = 0;
+    virtual void takeTurn(int turnNum, const RobotView *others, int count) = 0;
+    virtual ~RobotBase() = default;
+};
+
+
+
 
 int main()
 {
-
+    Robot* ptr = &r;
     return 0;
 }
