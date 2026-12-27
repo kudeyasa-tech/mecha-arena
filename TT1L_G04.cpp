@@ -14,6 +14,7 @@ Member 4: Chang Wen Bing 261UC2605U
 #include <random>
 #include <sstream>
 #include <fstream>
+#include <string>
 
 class RobotView
 {
@@ -38,21 +39,68 @@ public:
     virtual void takeTurn(int turnNum, const RobotView *others, int count) = 0;
     virtual ~RobotBase() = default;
 };
-class Robot {};
+class Robot
+{
+};
 
 // intermediate classes
-class MovingRobot : public Robot {};
-class ShootingRobot : public Robot {};
-class SeeingRobot : public Robot {};
-class SteppingRobot : public Robot {};
+class MovingRobot : public Robot
+{
+};
+class ShootingRobot : public Robot
+{
+};
+class SeeingRobot : public Robot
+{
+};
+class SteppingRobot : public Robot
+{
+};
 
-class RoboCop : public MovingRobot, public ShootingRobot, public SeeingRobot {};
-class Terminator : public MovingRobot, public SteppingRobot, public SeeingRobot {};
+class RoboCop : public MovingRobot, public ShootingRobot, public SeeingRobot
+{
+};
+class Terminator : public MovingRobot, public SteppingRobot, public SeeingRobot
+{
+};
 
 int main()
 {
-// - Battlefield dimensions: M × N
-// - Number of simulation steps
-// - Robot information: Type, Name, X and Y coordinates
+    int rows;
+    int columns;
+    int steps;
+    std::string type;
+    std::string robotName;
+    std::string xCoords;
+    std::string yCoords;
+    std::string random;
+
+    std::ifstream inputFile("simfile.txt");
+    if (!inputFile.is_open())
+    {
+        std::cout << "Unable to open file!";
+    }
+
+    inputFile >> rows >> columns >> steps >> type >> robotName >> xCoords >> yCoords >> random;
+
+    // type name x y
+    while (inputFile >> type >> robotName >> xCoords >> yCoords)
+    {
+        // Process one robot's information
+    }
+    
+    if (random == "random")
+    {
+        // Handle random coordinate
+    }
+    else
+    {
+        int x = std::stoi(random);
+    }
+
+    // simfile
+    // - Battlefield dimensions: M × N
+    // - Number of simulation steps:
+    // - Robot information: Type, Name, X and Y coordinates
     return 0;
 }

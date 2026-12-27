@@ -1,0 +1,7 @@
+3 3
+
+10
+
+Terminator Ter 2 1
+RoboCop Cop 1 3
+BlueThunder BT1 random random
