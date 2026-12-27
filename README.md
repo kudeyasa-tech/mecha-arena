@@ -1,4 +1,4 @@
-git switch <your branch>
-  git pull origin dev
-  git merge 
+- git switch <your branch>
+- git pull origin dev
+
 
