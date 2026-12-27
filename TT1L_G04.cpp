@@ -51,14 +51,8 @@ class Terminator : public MovingRobot, public SteppingRobot, public SeeingRobot 
 
 int main()
 {
-    RobotBase *r1 = new RobotCop();
-    Robot *currentRobot;
-
-    currentRobot->move();
-    currentRobot->fire();
-    currentRobot->look();
-
-    Robot* r = new RoboCop();
-    Robot* t = new Terminator();
+// - Battlefield dimensions: M × N
+// - Number of simulation steps
+// - Robot information: Type, Name, X and Y coordinates
     return 0;
 }
