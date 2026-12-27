@@ -30,7 +30,6 @@ class RobotBase
 {
 private:
 public:
-    virtual ~RobotBase() = default;
     virtual int getId() const = 0;
     virtual int getX() const = 0;
     virtual int getY() const = 0;
@@ -39,12 +38,27 @@ public:
     virtual void takeTurn(int turnNum, const RobotView *others, int count) = 0;
     virtual ~RobotBase() = default;
 };
+class Robot {};
 
+// intermediate classes
+class MovingRobot : public Robot {};
+class ShootingRobot : public Robot {};
+class SeeingRobot : public Robot {};
+class SteppingRobot : public Robot {};
 
-
+class RoboCop : public MovingRobot, public ShootingRobot, public SeeingRobot {};
+class Terminator : public MovingRobot, public SteppingRobot, public SeeingRobot {};
 
 int main()
 {
-    Robot* ptr = &r;
+    RobotBase *r1 = new RobotCop();
+    Robot *currentRobot;
+
+    currentRobot->move();
+    currentRobot->fire();
+    currentRobot->look();
+
+    Robot* r = new RoboCop();
+    Robot* t = new Terminator();
     return 0;
 }
