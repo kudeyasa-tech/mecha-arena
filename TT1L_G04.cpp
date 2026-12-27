@@ -51,15 +51,5 @@ class Terminator : public MovingRobot, public SteppingRobot, public SeeingRobot 
 
 int main()
 {
-    RobotBase *r1 = new RobotCop();
-    Robot *currentRobot;
 
-    currentRobot->move();
-    currentRobot->fire();
-    currentRobot->look();
-
-    Robot* r = new RoboCop();
-    Robot* t = new Terminator();
-    // test
-    return 0;
 }
